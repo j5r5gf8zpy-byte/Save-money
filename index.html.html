@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Quỹ tiết kiệm 500K</title>
+<meta name="claude:search" content="Bảng theo dõi tiết kiệm theo ngày dạng lưới ô vuông, phong cách coquette pastel xanh lạnh và hồng nhạt với nơ, trái tim và nền caro gingham. Mỗi ô là một ngày từ 7 đến 31 tháng 12 với số tiền ngẫu nhiên; chạm vào ô để đánh dấu đã bỏ hay chưa bỏ. Có nút đặt lại tiến độ và xáo lại số tiền. Giống hũ tiết kiệm, thử thách tiết kiệm 500K.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f3f7fd;--gingham:rgba(176,201,238,.38);
+  --card:#fffafc;--line:#cddcf3;
+  --tile:#ffffff;--tile-line:#c9d9f2;
+  --pink:#f4b3c8;--pink-soft:#fde6ef;--pink-deep:#e58aa8;
+  --blue:#a9c4ec;--lav:#dcd5f3;
+  --text:#58698c;--title:#6f86b8;--muted:#8b99b5;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;color:var(--text);font-family:"Quicksand",-apple-system,"Segoe UI",Roboto,sans-serif;padding:22px 14px 44px;
+  background-color:var(--bg);
+  background-image:linear-gradient(var(--gingham) 50%,transparent 50%),linear-gradient(90deg,var(--gingham) 50%,transparent 50%);
+  background-size:30px 30px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="bow" viewBox="0 0 64 40">
+    <path d="M32 20C21 3 3 4 4 19c1 15 18 15 28 1z" fill="currentColor"/>
+    <path d="M32 20C43 3 61 4 60 19c-1 15-18 15-28 1z" fill="currentColor"/>
+    <path d="M30 23 21 38l9-4 2-8zM34 23l9 15-9-4-2-8z" fill="currentColor"/>
+    <circle cx="32" cy="20" r="5.5" fill="currentColor"/>
+    <path d="M32 20C24 12 14 11 10 17M32 20c8-8 18-9 22-3" stroke="#fff" stroke-opacity=".55" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+  </symbol>
+</svg>
+<style>
+.wrap{max-width:460px;margin:0 auto}
+.head{text-align:center;margin-bottom:16px}
+.head .topbow{width:64px;height:40px;color:var(--pink-deep);display:block;margin:0 auto 2px}
+h1{font-family:"Dancing Script",cursive;font-weight:700;font-size:38px;line-height:1.1;margin:0;color:var(--title)}
+.sub{margin:6px 0 0;font-size:13.5px;color:var(--muted);font-weight:500}
+.sub .h{color:var(--pink-deep)}
+.board{background:var(--card);border:2px solid var(--line);border-radius:26px;padding:8px;box-shadow:0 8px 24px rgba(140,165,215,.22)}
+.board-in{border:2px dashed var(--pink);border-radius:20px;padding:12px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.tile{position:relative;background:var(--tile);border:2px solid var(--tile-line);border-radius:18px;color:var(--text);padding:12px 4px 10px;text-align:center;cursor:pointer;font:inherit;transition:background .15s,border-color .15s,transform .1s}
+.tile:active{transform:scale(.95)}
+.tile .d{display:block;font-size:13px;color:var(--muted);font-weight:600;margin-bottom:2px}
+.tile .a{display:block;font-size:27px;font-weight:700;color:var(--title);margin-bottom:5px;line-height:1.15}
+.tile .s{display:block;font-size:13px;font-weight:600;color:var(--muted)}
+.tile .s i{font-style:normal;color:var(--blue);margin-right:3px}
+.tile .tb{display:none;position:absolute;top:-9px;right:-7px;width:30px;height:19px;color:var(--pink-deep);transform:rotate(14deg);filter:drop-shadow(0 1px 1px rgba(200,110,140,.3))}
+.tile.done{background:var(--pink-soft);border-color:var(--pink)}
+.tile.done .a{color:var(--pink-deep)}
+.tile.done .s{color:var(--pink-deep)}
+.tile.done .s i{color:var(--pink-deep)}
+.tile.done .tb{display:block}
+.btns{display:grid;gap:10px;margin-top:16px}
+.btn{width:100%;padding:13px;border-radius:999px;border:2px solid var(--pink);background:var(--pink);color:#fff;font:inherit;font-weight:700;cursor:pointer;letter-spacing:.2px}
+.btn.alt{background:#fff;border-color:var(--line);color:var(--title);font-weight:600}
+.confirm{display:none;margin-top:12px;background:var(--card);border:2px dashed var(--blue);border-radius:18px;padding:14px;font-size:14px;text-align:center}
+.confirm.on{display:block}
+.confirm .row{display:flex;gap:8px;margin-top:10px}
+.confirm .btn{padding:10px}
+.rules{margin-top:20px;background:var(--card);border:2px solid var(--line);border-radius:22px;padding:14px 16px;font-size:14px;line-height:1.65}
+.rules b{display:block;margin-bottom:4px;font-family:"Dancing Script",cursive;font-size:24px;font-weight:700;color:var(--title)}
+.rules ul{margin:0;padding:0;list-style:none}
+.rules li{padding-left:22px;position:relative}
+.rules li::before{content:"♡";position:absolute;left:2px;color:var(--pink-deep)}
+.foot{text-align:center;margin-top:18px;color:var(--pink-deep);letter-spacing:8px;font-size:14px}
+</style>
+<div class="wrap">
+  <div class="head">
+    <svg class="topbow"><use href="#bow"/></svg>
+    <h1>Quỹ tiết kiệm 500K</h1>
+    <p class="sub"><span class="h">♡</span> 25 ngày · 7/12 đến 31/12 · mỗi ngày một số bất ngờ <span class="h">♡</span></p>
+  </div>
+  <div class="board"><div class="board-in">
+    <div class="grid" id="grid"></div>
+  </div></div>
+  <div class="btns">
+    <button class="btn" id="reset">Đặt lại tiến độ</button>
+    <button class="btn alt" id="shuffle">Xáo lại số tiền</button>
+  </div>
+  <div class="confirm" id="confirm">
+    <span id="confirmText"></span>
+    <div class="row">
+      <button class="btn" id="yes">Đồng ý</button>
+      <button class="btn alt" id="no">Huỷ</button>
+    </div>
+  </div>
+  <div class="rules">
+    <b>Luật chơi</b>
+    <ul>
+      <li>Mỗi ngày bỏ đúng số tiền ghi trên ô của ngày đó.</li>
+      <li>Có thể ghép tờ 5K, 10K, 20K cho đủ số.</li>
+      <li>Chạm vào ô để đánh dấu ngày đã tiết kiệm.</li>
+      <li>Bỏ đủ 25 ngày là đúng 500K.</li>
+    </ul>
+  </div>
+  <div class="foot">♡ ♡ ♡</div>
+</div>
+<script>
+(function(){
+  var DAYS=25, START=7, TOTAL=500, MIN=5, MAX=30;
+  var KEY_A='quy500_amounts', KEY_D='quy500_done';
+  var amounts=null, done=null, pending=null;
+
+  function load(k){try{var v=localStorage.getItem(k);return v?JSON.parse(v):null}catch(e){return null}}
+  function save(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+
+  function gen(){
+    var a=[],i;
+    for(i=0;i<DAYS;i++)a.push(TOTAL/DAYS);
+    for(var n=0;n<600;n++){
+      var x=Math.floor(Math.random()*DAYS), y=Math.floor(Math.random()*DAYS);
+      if(x===y)continue;
+      var d=1+Math.floor(Math.random()*9);
+      if(a[x]-d>=MIN && a[y]+d<=MAX){a[x]-=d;a[y]+=d}
+    }
+    return a;
+  }
+  function valid(a){
+    if(!a||a.length!==DAYS)return false;
+    var s=0;for(var i=0;i<a.length;i++){if(typeof a[i]!=='number')return false;s+=a[i]}
+    return s===TOTAL;
+  }
+
+  amounts=load(KEY_A);
+  if(!valid(amounts)){amounts=gen();save(KEY_A,amounts)}
+  done=load(KEY_D);
+  if(!done||done.length!==DAYS){done=[];for(var i=0;i<DAYS;i++)done.push(false);save(KEY_D,done)}
+
+  var grid=document.getElementById('grid');
+  function render(){
+    grid.innerHTML='';
+    for(var i=0;i<DAYS;i++){
+      (function(i){
+        var b=document.createElement('button');
+        b.className='tile'+(done[i]?' done':'');
+        b.innerHTML='<svg class="tb"><use href="#bow"/></svg>'+
+          '<span class="d">Ngày '+(START+i)+'</span>'+
+          '<span class="a">'+amounts[i]+'K</span>'+
+          '<span class="s"><i>'+(done[i]?'♥':'♡')+'</i>'+(done[i]?'Đã bỏ':'Chưa bỏ')+'</span>';
+        b.onclick=function(){done[i]=!done[i];save(KEY_D,done);render()};
+        grid.appendChild(b);
+      })(i);
+    }
+  }
+  render();
+
+  var box=document.getElementById('confirm'), txt=document.getElementById('confirmText');
+  function ask(kind,msg){pending=kind;txt.textContent=msg;box.classList.add('on')}
+  document.getElementById('reset').onclick=function(){ask('reset','Xoá hết dấu đã bỏ và bắt đầu lại?')};
+  document.getElementById('shuffle').onclick=function(){ask('shuffle','Tạo lại số tiền ngẫu nhiên mới (tổng vẫn 500K) và xoá dấu đã bỏ?')};
+  document.getElementById('no').onclick=function(){pending=null;box.classList.remove('on')};
+  document.getElementById('yes').onclick=function(){
+    if(pending==='shuffle'){amounts=gen();save(KEY_A,amounts)}
+    if(pending){for(var i=0;i<DAYS;i++)done[i]=false;save(KEY_D,done)}
+    pending=null;box.classList.remove('on');render();
+  };
+})();
+</script>
+</body>
+</html>
